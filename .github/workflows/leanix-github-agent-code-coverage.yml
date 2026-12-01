@@ -46,18 +46,20 @@ jobs:
           fail-on-empty: true
           only-summary: false
 
-      - name: Add coverage to PR
-        id: jacoco
-        uses: madrapps/jacoco-report@94dfcf8dae9680be2cfa714ca37fb37790bd7663 # v1.6
-        with:
-          paths: ${{ github.workspace }}/build/jacocoXml/jacocoTestReport.xml
-          token: ${{secrets.GITHUB_TOKEN}}
-          min-coverage-overall: 40
-          min-coverage-changed-files: 60
-          title: LeanIX GitHub Agent Code Coverage
-          update-comment: true
+      # DEVX-1230: Temporarily disabled pending replacement.
+      # - name: Add coverage to PR
+      #   id: jacoco
+      #   uses: madrapps/jacoco-report@94dfcf8dae9680be2cfa714ca37fb37790bd7663 # v1.6
+      #   with:
+      #     paths: ${{ github.workspace }}/build/jacocoXml/jacocoTestReport.xml
+      #     token: ${{secrets.GITHUB_TOKEN}}
+      #     min-coverage-overall: 40
+      #     min-coverage-changed-files: 60
+      #     title: LeanIX GitHub Agent Code Coverage
+      #     update-comment: true
 
-      - name: Get the Coverage info
-        run: |
-          echo "Total coverage ${{ steps.jacoco.outputs.coverage-overall }}"
-          echo "Changed Files coverage ${{ steps.jacoco.outputs.coverage-changed-files }}"
+      # DEVX-1230: Temporarily disabled; depends on the disabled reporting action.
+      # - name: Get the Coverage info
+      #   run: |
+      #     echo "Total coverage ${{ steps.jacoco.outputs.coverage-overall }}"
+      #     echo "Changed Files coverage ${{ steps.jacoco.outputs.coverage-changed-files }}"
