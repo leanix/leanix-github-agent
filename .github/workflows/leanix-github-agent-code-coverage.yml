@@ -35,16 +35,17 @@ jobs:
           arguments: build
           build-root-directory: .
 
-      - name: Report Test Results
-        uses: dorny/test-reporter@v1
-        with:
-          name: Unit Tests
-          path: |
-            ${{ github.workspace }}/build/test-results/test/*.xml
-          reporter: java-junit
-          fail-on-error: true
-          fail-on-empty: true
-          only-summary: false
+      # DEVX-1230: Temporarily disabled pending replacement.
+      # - name: Report Test Results
+      #   uses: dorny/test-reporter@v1
+      #   with:
+      #     name: Unit Tests
+      #     path: |
+      #       ${{ github.workspace }}/build/test-results/test/*.xml
+      #     reporter: java-junit
+      #     fail-on-error: true
+      #     fail-on-empty: true
+      #     only-summary: false
 
       # DEVX-1230: Temporarily disabled pending replacement.
       # - name: Add coverage to PR
